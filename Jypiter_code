@@ -1,0 +1,49 @@
+import os
+
+input_file = r"C:\Users\acer\Downloads\Yelp-JSON\Yelp_JSON\yelp_dataset\New_folder\yelp_academic_dataset_review.json"
+
+output_dir = r"C:\Users\acer\Downloads\Yelp-JSON\Yelp_JSON\yelp_dataset\New_folder"
+output_prefix = "split_file_"
+num_files = 10
+
+# SAFETY CHECKS
+
+if not os.path.exists(input_file):
+    raise FileNotFoundError("Input file does not exist. Path is wrong.")
+
+os.makedirs(output_dir, exist_ok=True)
+
+print("Input file found.")
+print("Output directory:", output_dir)
+
+# COUNT TOTAL LINES
+
+print("Counting total lines... This will take time for a 5GB file.")
+
+total_lines = 0
+with open(input_file, "r", encoding="utf8") as f:
+    for _ in f:
+        total_lines += 1
+
+lines_per_file = total_lines // num_files
+
+print(f"Total lines     : {total_lines}")
+print(f"Lines per file  : {lines_per_file}")
+print("Starting split...")
+
+# SPLIT FILE
+
+with open(input_file, "r", encoding="utf8") as f:
+    for i in range(num_files):
+        output_path = os.path.join(output_dir, f"{output_prefix}{i+1}.json")
+
+        print(f"Creating: {output_path}")
+
+        with open(output_path, "w", encoding="utf8") as out_file:
+            for j in range(lines_per_file):
+                line = f.readline()
+                if not line:
+                    break
+                out_file.write(line)
+
+print("✅ DONE: JSON file successfully split.")
